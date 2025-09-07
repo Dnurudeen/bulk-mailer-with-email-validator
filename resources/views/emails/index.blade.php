@@ -107,7 +107,7 @@
                                     </th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status
                                     </th>
-                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase is-disposable">
                                         Disposable
                                     </th>
                                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reason
@@ -289,7 +289,7 @@
                     <td class="px-6 py-4">${email.id}</td>
                     <td class="px-6 py-4">${email.email}</td>
                     <td class="px-6 py-4 status">${email.status}</td>
-                    <td class="px-6 py-4">${email.is_disposable ? 'Yes' : 'No'}</td>
+                    <td class="px-6 py-4 is-disposable">${email.is_disposable ? 'Yes' : 'No'}</td>
                     <td class="px-6 py-4 reason">${email.reason || '-'}</td>
                     <td class="px-6 py-4">${email.created_at_diff}</td>
                     <td class="px-6 py-4">${email.batch_id || '-'}</td>
@@ -304,7 +304,7 @@
                         };
 
                         row.querySelector('.status').textContent = cells.status;
-                        row.querySelector('td:nth-child(4)').textContent = cells.disposable;
+                        row.querySelector('.is-disposable').textContent = cells.is_disposable;
                         row.querySelector('.reason').textContent = cells.reason;
 
                         // Add appropriate status-based styling
