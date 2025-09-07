@@ -257,7 +257,7 @@
                             pending: 'pending-count',
                             valid: 'valid-count',
                             invalid: 'invalid-count',
-                            'catch_all': 'catch-all-count',
+                            'catch-all': 'catch-all-count',
                             unknown: 'unknown-count'
                         };
 
@@ -299,7 +299,7 @@
                         // Update existing row
                         const cells = {
                             'status': email.status,
-                            'disposable': email.is_disposable ? 'Yes' : 'No',
+                            'is_disposable': email.is_disposable ? 'Yes' : 'No',
                             'reason': email.reason || '-'
                         };
 
