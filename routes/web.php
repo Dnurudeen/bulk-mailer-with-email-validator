@@ -79,6 +79,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/emails/export', [EmailController::class, 'export'])->name('emails.export');
     Route::delete('/emails/clear', [EmailController::class, 'clear'])->name('emails.clear');
 
+    Route::post('/emails/batch/{batch}/save', [EmailController::class, 'saveBatch'])->name('emails.saveBatch');
+    Route::post('/emails/batch/{batch}/resume', [EmailController::class, 'resumeBatch'])->name('emails.resumeBatch');
+
+    Route::delete('/batches/{batch}', [EmailController::class, 'deleteBatch'])->name('emails.deleteBatch');
+
+    Route::delete('/emails/batch/{batch}', [EmailController::class, 'deleteBatchTwo'])->name('emails.deleteBatchTwo');
 
     Route::resource('smtp', SmtpSettingController::class);
 });

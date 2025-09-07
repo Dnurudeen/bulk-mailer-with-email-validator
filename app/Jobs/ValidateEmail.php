@@ -15,6 +15,8 @@ class ValidateEmail implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public int $tries = 3;
+    public $timeout = 30000;
     public $emailRecord;
 
     public function __construct(Email $email)
@@ -24,19 +26,23 @@ class ValidateEmail implements ShouldQueue
 
     public function handle(SMTPValidator $validator)
     {
-        $email = $this->emailRecord->email;
+        $email = $this->emailRecord; // this stays a model instance
 
         // run validation
-        $res = $validator->validate($email);
+        $res = $validator->validate($email->email);
 
         // Save results
-        $this->emailRecord->update([
+        $email->update([
             'status' => $res['status'] ?? 'unknown',
             'reason' => $res['reason'] ?? null,
             'is_disposable' => $res['is_disposable'] ?? false,
             'is_catch_all_tested' => true
         ]);
 
-        event(new EmailUpdated($this->emailRecord->fresh()));
+        if ($email->batch && $email->batch->status === 'paused') {
+            return; // do not process if batch is paused
+        }
+
+        event(new EmailUpdated($email->fresh()));
     }
 }

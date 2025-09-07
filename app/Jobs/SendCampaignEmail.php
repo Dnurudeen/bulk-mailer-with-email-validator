@@ -25,7 +25,7 @@ class SendCampaignEmail implements ShouldQueue
 
     // public int $timeout = 120;
     public int $tries = 3;     // max retry attempts
-    public $timeout = 120;
+    public $timeout = 30000;
     // public int $backoff = 5;  // wait 5s before next retry
 
     public function __construct(
