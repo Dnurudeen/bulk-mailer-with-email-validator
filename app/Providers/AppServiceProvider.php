@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Services\AdvancedEmailValidator;
+use App\Services\DisposableEmailService;
+use App\Services\OptimizedSMTPValidator;
 use App\Services\SMTPValidator;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,9 +15,26 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // $this->app->singleton(SMTPValidator::class, function ($app) {
-        //     return new SMTPValidator();
-        // });
+        // Register the legacy SMTP validator for backward compatibility
+        $this->app->singleton(SMTPValidator::class, function ($app) {
+            return new SMTPValidator();
+        });
+
+        // Register new optimized services
+        $this->app->singleton(DisposableEmailService::class, function ($app) {
+            return new DisposableEmailService();
+        });
+
+        $this->app->singleton(OptimizedSMTPValidator::class, function ($app) {
+            return new OptimizedSMTPValidator();
+        });
+
+        $this->app->singleton(AdvancedEmailValidator::class, function ($app) {
+            return new AdvancedEmailValidator(
+                $app->make(DisposableEmailService::class),
+                $app->make(OptimizedSMTPValidator::class)
+            );
+        });
     }
 
     /**

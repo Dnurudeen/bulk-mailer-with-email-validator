@@ -12,7 +12,8 @@ class Email extends Model
         'status',
         'reason',
         'is_disposable',
-        'is_catch_all_tested'
+        'is_catch_all_tested',
+        'validation_metadata'
     ];
 
     protected $casts = [

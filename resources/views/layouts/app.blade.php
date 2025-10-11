@@ -16,8 +16,11 @@
             crossorigin="anonymous"> --}}
 
         <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
         <script src="https://kit.fontawesome.com/3df60fe6e2.js" crossorigin="anonymous"></script>
+
+        <link rel="stylesheet" href="{{ asset('build/assets/app-CpV0SwhQ.css') }}">
+        <script src="{{ asset('build/assets/app-D4VTtb4A.js') }}" defer></script>
 
         <x-head.tinymce-config />
     </head>
